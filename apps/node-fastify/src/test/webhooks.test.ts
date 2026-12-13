@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi, afterEach } from 'vitest';
 import { FastifyInstance } from 'fastify';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import pino from 'pino';
 import fs from 'node:fs';
 import { OrbSync, PostgresClient, syncInvoices, syncPrices, syncSubscriptions } from 'orb-sync-lib';
@@ -72,6 +73,41 @@ describe('POST /webhooks', () => {
       payload,
     });
   }
+
+  it('mirrors customer tax IDs as registrations are added and removed', async ({ onTestFinished }) => {
+    const id = randomUUID();
+    const db = orbSync.postgresClient;
+    onTestFinished(() => deleteTestData(db, 'customers', [id]));
+
+    const gst = { country: 'CA', type: 'ca_gst_hst', value: '123456789RT0001' };
+    const qst = { country: 'CA', type: 'ca_qst', value: '1234567890TQ0001' };
+    const customer = {
+      id,
+      auto_collection: false,
+      balance: '0',
+      created_at: '2026-01-01T00:00:00Z',
+      email_delivery: false,
+      metadata: {},
+      timezone: 'UTC',
+    };
+
+    async function syncTaxIds(createdAt: string, taxIds: (typeof gst)[]) {
+      const response = await sendWebhookRequest(
+        JSON.stringify({
+          type: 'customer.edited',
+          created_at: createdAt,
+          customer: { ...customer, tax_id: taxIds[0] ?? null, tax_ids: taxIds },
+        })
+      );
+      expect(response.statusCode).toBe(200);
+      const result = await db.query('SELECT tax_id, tax_ids FROM orb.customers WHERE id = $1', [id]);
+      return result.rows[0];
+    }
+
+    expect(await syncTaxIds('2026-01-01T00:00:00Z', [gst])).toEqual({ tax_id: gst, tax_ids: [gst] });
+    expect(await syncTaxIds('2026-01-02T00:00:00Z', [gst, qst])).toEqual({ tax_id: gst, tax_ids: [gst, qst] });
+    expect(await syncTaxIds('2026-01-03T00:00:00Z', [])).toEqual({ tax_id: null, tax_ids: [] });
+  });
 
   it('should ignore invoice.invoice_date_elapsed webhook', async () => {
     let payload = loadWebhookPayload('invoice');
