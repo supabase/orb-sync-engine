@@ -21,6 +21,7 @@ export const customerSchema: JsonSchema = {
     payment_provider_id: { type: 'string' },
     portal_url: { type: 'string' },
     tax_id: { type: 'object' },
+    tax_ids: { type: 'object' },
     timezone: { type: 'string' },
     accounting_sync_configuration: { type: 'object' },
     reporting_configuration: { type: 'object' },
