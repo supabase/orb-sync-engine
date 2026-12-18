@@ -4,3 +4,5 @@ packages:
 minimumReleaseAge: 4320 # 3 days
 allowBuilds:
   esbuild: true
+overrides:
+  vite@>=8.3.0 <8.3.7: ^8.3.7
