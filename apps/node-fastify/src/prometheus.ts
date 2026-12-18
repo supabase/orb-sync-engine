@@ -1,7 +1,11 @@
 import client from '@prometheus-io/client';
 
 // Avoid duplicate metric registration across test runs or multiple app instances
-function getOrCreateCounter<T extends string = string>(config: { name: string; help: string; labelNames?: T[] }): client.Counter<T> {
+function getOrCreateCounter<T extends string = string>(config: {
+  name: string;
+  help: string;
+  labelNames?: T[];
+}): client.Counter<T> {
   const existing = client.register.getSingleMetric(config.name);
   return (existing as client.Counter<T>) ?? new client.Counter<T>(config);
 }

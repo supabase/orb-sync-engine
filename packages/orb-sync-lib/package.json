@@ -12,14 +12,14 @@
     "build": "tsc -p tsconfig.json",
     "lint": "oxlint src",
     "lint:check": "oxlint src",
-    "format": "prettier --write src/**",
-    "format:check": "prettier src/**",
+    "format": "oxfmt src",
+    "format:check": "oxfmt --check src",
     "typecheck": "tsc --noEmit"
   },
   "author": "Supabase",
   "license": "Apache-2.0",
   "dependencies": {
-    "orb-billing": "^6.19.0",
+    "orb-billing": "^6.54.0",
     "pg": "^8.23.0",
     "pino": "^10.3.1",
     "yesql": "^7.0.0"

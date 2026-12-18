@@ -16,9 +16,9 @@
   "author": "Supabase",
   "license": "Apache-2.0",
   "devDependencies": {
-    "oxlint": "^1.85.0",
-    "prettier": "^4.0.0-alpha.13",
-    "turbo": "^2.11.2",
+    "oxlint": "^1.98.0",
+    "oxfmt": "^0.83.0",
+    "turbo": "^2.11.17",
     "typescript": "^7.0.2"
   },
   "repository": {
@@ -31,5 +31,5 @@
     "billing",
     "supabase"
   ],
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.29.0"
 }

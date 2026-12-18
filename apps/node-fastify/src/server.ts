@@ -20,7 +20,7 @@ const main = async () => {
     {
       loggerInstance: logger,
       requestIdHeader: 'Request-Id',
-      logController: new LogController({ disableRequestLogging: true })
+      logController: new LogController({ disableRequestLogging: true }),
     },
     logger
   );
