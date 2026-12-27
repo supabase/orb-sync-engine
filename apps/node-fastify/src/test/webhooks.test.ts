@@ -300,7 +300,7 @@ describe('POST /webhooks', () => {
     'invoice.manually_marked_as_paid',
     'invoice.payment_processing',
     'invoice.sync_failed',
-    'invoice.sync_succeded',
+    'invoice.sync_succeeded',
     'invoice.undo_mark_as_paid',
     'invoice.payment_succeeded',
   ])('should handle %s webhook and create an invoice', async (webhookType) => {

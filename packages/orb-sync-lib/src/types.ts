@@ -28,7 +28,7 @@ export type OrbWebhookType =
   | 'invoice.payment_processing'
   | 'invoice.payment_succeeded'
   | 'invoice.sync_failed'
-  | 'invoice.sync_succeded'
+  | 'invoice.sync_succeeded'
   | 'invoice.undo_mark_as_paid'
   | 'price.edited'
   | 'resource_event.test'
