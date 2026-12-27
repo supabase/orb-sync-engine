@@ -57,7 +57,7 @@ This server synchronizes your [Orb](https://www.withorb.com/) account to a Postg
 - [x] invoice.manually_marked_as_void
 - [x] invoice.manually_marked_as_paid
 - [x] invoice.undo_mark_as_paid
-- [x] invoice.sync_succeded
+- [x] invoice.sync_succeeded
 - [x] invoice.sync_failed
 - [x] credit_note.issued
 - [x] credit_note.marked_as_void

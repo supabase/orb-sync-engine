@@ -260,7 +260,7 @@ export class OrbSync {
       case 'invoice.manually_marked_as_paid':
       case 'invoice.payment_processing':
       case 'invoice.sync_failed':
-      case 'invoice.sync_succeded':
+      case 'invoice.sync_succeeded':
       case 'invoice.undo_mark_as_paid':
       case 'invoice.payment_succeeded': {
         const webhook = parsedData as InvoiceWebhook;
